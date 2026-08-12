@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sort an Array</title>
+</head>
+<body>
+    <h2>Sort an Array</h2>
+    <hr><hr><hr>
+    <h3>Original Array:</h3><hr><hr><hr>
+    <p id="originalArray"></p>
+    <h3>Before Sorting:</h3>
+    <p id="beforeSort"></p>
+    <h3>Sorted Array:</h3><hr><hr><hr>
+    <p id="sortedArray"></p>
+    <h3>After Sorting:</h3>
+    <p id="afterSort"></p>
+<script>
+        let size = prompt("How many values do you want to enter?");
+
+        let array = [];
+
+        for (let i = 0; i < size; i++) {
+            array[i] = Number(prompt("Enter value for index " + i + ":"));
+        }
+        document.getElementById("originalArray").innerHTML = array;
+
+        let before = "";
+
+        for (let i = 0; i < size; i++) {
+            before += "Index: " + i + " | Value: " + array[i] + "<br>";
+        }
+        document.getElementById("beforeSort").innerHTML = before;
+
+        for (let i = 0; i < size - 1; i++) {
+            for (let j = 0; j < size - i - 1; j++) {
+
+                if (array[j] > array[j + 1]) {
+                    let temp = array[j];
+                    array[j] = array[j + 1];
+                    array[j + 1] = temp;
+                }
+
+            }
+        }
+        document.getElementById("sortedArray").innerHTML = array;
+
+        let after = "";
+
+        for (let i = 0; i < size; i++) {
+            after += "Index: " + i + " | Value: " + array[i] + "<br>";
+        }
+        document.getElementById("afterSort").innerHTML = after;
+        
+</script>
+</body>
+</html>
